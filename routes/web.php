@@ -24,6 +24,7 @@ Route::post('/vehicles', [App\Http\Controllers\VehicleController::class, 'store'
 
 Route::get('/breathing-apparatuses', [App\Http\Controllers\BreathingApparatusController::class, 'index'])->middleware(['auth', 'verified'])->name('breathing-apparatuses.index');
 Route::get('/breathing-apparatuses/create', [App\Http\Controllers\BreathingApparatusController::class, 'create'])->middleware(['auth', 'verified'])->name('breathing-apparatuses.create');
+Route::get('/breathing-apparatuses/{id}/edit', [App\Http\Controllers\BreathingApparatusController::class, 'edit'])->middleware(['auth', 'verified'])->name('breathing-apparatuses.edit');
 Route::post('/breathing-apparatuses', [App\Http\Controllers\BreathingApparatusController::class, 'store'])->middleware(['auth', 'verified'])->name('breathing-apparatuses.store');
 
 require __DIR__.'/settings.php';

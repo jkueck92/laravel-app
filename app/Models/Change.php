@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\BreathingApparatus;
 use App\Models\Vehicle;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\Check;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Change extends Model
 {
@@ -35,6 +36,11 @@ class Change extends Model
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function check() : HasOne
+    {
+        return $this->hasOne(Check::class);
     }
 
 }

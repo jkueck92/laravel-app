@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Search, Filter, ArrowLeftRight } from 'lucide-vue-next';
+import { Plus, Search, Filter, ArrowLeftRight, Check, X } from 'lucide-vue-next';
 import { ref, computed } from 'vue';
 
 interface Props {
@@ -172,7 +172,7 @@ const resetFilters = () => {
                         </div>
                     </div>
 
-                    <ul v-if="filteredChanges.length > 0" class="space-y-4 p-4">
+                    <ul v-if="filteredChanges.length > 0" class="space-y-2 p-4">
 
                         <li v-for="change in filteredChanges" :key="change.id" class="rounded-xl hover:shadow-md transition-shadow duration-200 p-6 border border-gray-300">
                             <div class="flex justify-between items-start mb-6">
@@ -266,6 +266,84 @@ const resetFilters = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- NEU: Geräte-Check Abschnitt -->
+                            <div class="mt-6 pt-6 border-t border-gray-200">
+                                <h4 class="font-semibold text-gray-700 mb-4 flex items-center gap-2">
+                                    <Check class="w-4 h-4"/>
+                                    Geräte-Check
+                                </h4>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                                    <!-- Flaschenfülldruck -->
+                                    <div class="bg-gradient-to-br from-amber-50 to-amber-25 border border-amber-200 rounded-lg p-3">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="text-xs font-semibold text-amber-900">FÜLLDRUCK</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-lg font-bold text-amber-700">{{ change.check?.fill_pressure || '–' }} bar</span>
+                                            <Badge v-if="change.check?.fill_pressure >= 270" class="bg-green-100 text-green-800 text-xs">
+                                                OK
+                                            </Badge>
+                                            <Badge v-else class="bg-red-100 text-red-800 text-xs">
+                                                MIN
+                                            </Badge>
+                                        </div>
+                                        <p class="text-xs text-amber-600 mt-1">Mindestanforderung: 270 bar</p>
+                                    </div>
+
+                                    <!-- Hochdruckdichtprüfung -->
+                                    <div class="bg-gradient-to-br from-red-50 to-red-25 border border-red-200 rounded-lg p-3">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="text-xs font-semibold text-red-900">DICHTPRÜFUNG</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <div class="flex items-center gap-2">
+                                                <Check v-if="change.check?.pressure_test_passed" class="w-4 h-4 text-green-600" />
+                                                <X v-else class="w-4 h-4 text-red-600" />
+                                                <span class="text-sm font-medium text-gray-700">
+                                                    {{ change.check?.pressure_test_passed ? 'Bestanden' : 'Nicht bestanden' }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <p class="text-xs text-red-600 mt-1">Max. 10 bar Druckverlust</p>
+                                    </div>
+
+                                    <!-- Warneinrichtung -->
+                                    <div class="bg-gradient-to-br from-emerald-50 to-emerald-25 border border-emerald-200 rounded-lg p-3">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="text-xs font-semibold text-emerald-900">WARNEINRICHTUNG</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <div class="flex items-center gap-2">
+                                                <Check v-if="change.check?.warning_device_ok" class="w-4 h-4 text-green-600" />
+                                                <X v-else class="w-4 h-4 text-red-600" />
+                                                <span class="text-sm font-medium text-gray-700">
+                                                    {{ change.check?.warning_device_ok ? 'Funktion OK' : 'Fehlerhaft' }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <p class="text-xs text-emerald-600 mt-1">Funktionsprüfung</p>
+                                    </div>
+
+                                    <!-- Warndruck -->
+                                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-25 border border-indigo-200 rounded-lg p-3">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="text-xs font-semibold text-indigo-900">WARNDRUCK</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-lg font-bold text-indigo-700">{{ change.check?.warning_pressure || '–' }} bar</span>
+                                            <Badge v-if="change.check?.warning_pressure >= 50 && change.check?.warning_pressure <= 60" class="bg-green-100 text-green-800 text-xs">
+                                                OK
+                                            </Badge>
+                                            <Badge v-else-if="change.check?.warning_pressure" class="bg-red-100 text-red-800 text-xs">
+                                                AUßERH.
+                                            </Badge>
+                                        </div>
+                                        <p class="text-xs text-indigo-600 mt-1">Soll: 55 ±5 bar</p>
                                     </div>
                                 </div>
                             </div>

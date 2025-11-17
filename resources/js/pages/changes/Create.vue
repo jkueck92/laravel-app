@@ -2,8 +2,8 @@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, Link, useForm} from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
-import { Plus} from 'lucide-vue-next';
-import { ref } from 'vue';
+import { Plus, LayoutDashboard} from 'lucide-vue-next';
+import { ref, reactive } from 'vue';
 
 interface Props {
     vehicles: array,
@@ -19,8 +19,48 @@ const form = ref(useForm({
     newMaskIdentifier: null,
     usedRegulatorIdentifier: null,
     newRegulatorIdentifier: null,
-    usedCylinderIdentifier: null
+    usedCylinderIdentifier: null,
+    check: {
+        fillPressure: null,
+        pressureTestPassed: null,
+        warningDeviceOk: null,
+        warningPressure: null
+    }
 }))
+
+interface PressureTestTimer {
+  active: boolean;
+  seconds: number;
+  interval: null;
+}
+
+const pressureTestTimer = reactive<PressureTestTimer>({
+      active: false,
+      seconds: 60,
+      interval: null
+    });
+
+const startPressureTestTimer = () => {
+    pressureTestTimer.active = true;
+    pressureTestTimer.seconds = 60;
+    
+    pressureTestTimer.interval = setInterval(() => {
+      pressureTestTimer.seconds--;
+      
+      if (pressureTestTimer.seconds <= 0) {
+        clearInterval(pressureTestTimer.interval);
+        pressureTestTimer.active = false;
+        // Optional: Sound oder Notification abspielen
+      }
+    }, 1000);
+  };
+  
+const stopPressureTestTimer = () => {
+    if (pressureTestTimer.interval) {
+      clearInterval(pressureTestTimer.interval);
+      pressureTestTimer.active = false;
+    }
+  };
 
 </script>
 <template>
@@ -98,9 +138,7 @@ const form = ref(useForm({
                                     <!-- Maske -->
                                         <div class="bg-gradient-to-br from-blue-50 to-blue-25 border border-blue-200 rounded-xl p-4">
                                             <label class="block text-sm font-semibold text-blue-900 mb-3 flex items-center gap-2">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                                                </svg>
+                                                <LayoutDashboard class="w-4 h-4"/>
                                                 MASKE
                                             </label>
                                             <div class="space-y-3">
@@ -126,9 +164,7 @@ const form = ref(useForm({
                                         <!-- Lungenautomat -->
                                         <div class="bg-gradient-to-br from-green-50 to-green-25 border border-green-200 rounded-xl p-4">
                                             <label class="block text-sm font-semibold text-green-900 mb-3 flex items-center gap-2">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                                </svg>
+                                                <LayoutDashboard class="w-4 h-4"/>
                                                 LUNGENAUTOMAT
                                             </label>
                                             <div class="space-y-3">
@@ -154,9 +190,7 @@ const form = ref(useForm({
                                         <!-- Flasche -->
                                         <div class="bg-gradient-to-br from-purple-50 to-purple-25 border border-purple-200 rounded-xl p-4">
                                             <label class="block text-sm font-semibold text-purple-900 mb-3 flex items-center gap-2">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                                                </svg>
+                                                <LayoutDashboard class="w-4 h-4"/>
                                                 FLASCHE
                                             </label>
                                             <div class="space-y-3">
@@ -173,7 +207,6 @@ const form = ref(useForm({
                                     </div>
                                 </section>
 
-                                <!--
                                 <section class="bg-gradient-to-br from-orange-50 to-orange-25 border border-orange-200 rounded-xl p-4 mx-4">
                                     <div class="flex items-center gap-3 mb-6">
                                         <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
@@ -193,7 +226,7 @@ const form = ref(useForm({
                                             <div class="space-y-2">
                                                 <input 
                                                     type="number" 
-                                                    v-model="form.fill_pressure"
+                                                    v-model="form.check.fillPressure"
                                                     placeholder="300"
                                                     class="w-full rounded-lg border border-gray-300 bg-white py-2.5 px-3 text-sm text-gray-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition-colors" />
                                                 <p class="text-xs text-green-600 font-medium">✓ Mindestanforderung: 270 bar</p>
@@ -206,12 +239,12 @@ const form = ref(useForm({
                                                 <div class="flex items-center gap-3 p-2">
                                                     <input 
                                                     type="checkbox" 
-                                                    v-model="form.pressure_test_passed"
+                                                    v-model="form.check.pressureTestPassed"
                                                     class="w-4 h-4 text-orange-600 rounded focus:ring-orange-500" />
                                                     <label class="text-sm font-medium text-gray-700">Prüfung bestanden</label>
                                                 </div>
                                             
-                                                <div v-if="form.pressure_test_passed" class="space-y-2">
+                                                <div class="space-y-2">
                                                     <div class="flex items-center justify-between">
                                                         <span class="text-xs text-gray-500">Prüfzeit:</span>
                                                         <div class="flex items-center gap-2">
@@ -220,13 +253,13 @@ const form = ref(useForm({
                                                                 @click="startPressureTestTimer"
                                                                 :disabled="pressureTestTimer.active"
                                                                 class="text-xs bg-orange-500 text-white px-2 py-1 rounded hover:bg-orange-600 disabled:bg-gray-300 transition-colors">
-                                                                {{ pressureTestTimer.active ? `${pressureTestTimer.seconds}s` : 'Start 1min' }}
+                                                                {{ pressureTestTimer.active ? `${pressureTestTimer.seconds}s` : 'Start 1 min' }}
                                                             </button>
                                                         </div>
                                                     </div>
                                                     <p class="text-xs text-green-600 font-medium">✓ Max. 10 bar Druckverlust erlaubt</p>
                                                 </div>
-                                                <p v-else class="text-xs text-gray-500">Max. 10 bar Druckverlust erlaubt</p>
+                                                <!--<p v-else class="text-xs text-gray-500">Max. 10 bar Druckverlust erlaubt</p>-->
                                             </div>
                                         </div>
 
@@ -236,14 +269,14 @@ const form = ref(useForm({
                                                 <div class="flex items-center gap-3 p-2">
                                                     <input 
                                                         type="checkbox" 
-                                                        v-model="form.warning_device_ok"
+                                                        v-model="form.check.warningDeviceOk"
                                                         class="w-4 h-4 text-orange-600 rounded focus:ring-orange-500" />
                                                     <label class="text-sm font-medium text-gray-700">Funktionsprüfung OK</label>
                                                 </div>
                                                 <div class="space-y-2">
                                                     <input 
                                                         type="number" 
-                                                        v-model="form.warning_pressure"
+                                                        v-model="form.check.warningPressure"
                                                         placeholder="55"
                                                         class="w-full rounded-lg border border-gray-300 bg-white py-2.5 px-3 text-sm text-gray-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition-colors" />
                                                     <p class="text-xs text-green-600 font-medium">✓ Warnsignal bei 55 ±5 bar</p>
@@ -252,7 +285,6 @@ const form = ref(useForm({
                                         </div>
                                     </div>
                                 </section>
-                                -->
 
                                 <div class="px-4 ">
                                     <button 

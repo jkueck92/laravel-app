@@ -52,7 +52,7 @@ const formatTime = (dateString) => {
                         </div>
                     </div>
                     
-                    <ul v-if="vehicles.length > 0" class="space-y-4 p-4">
+                    <ul v-if="vehicles.length > 0" class="space-y-2 p-4">
 
                         <li v-for="vehicle in vehicles" :key="vehicle.id" class="rounded-lg hover:shadow-md p-4 border border-gray-300">
                             <div class="flex justify-between items-center">

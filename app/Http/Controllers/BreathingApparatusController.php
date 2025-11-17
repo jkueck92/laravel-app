@@ -24,13 +24,18 @@ class BreathingApparatusController extends Controller
 
     public function store(Request $request)
     {
-
-
-        $vehicle = BreathingApparatus::create([
+        $breathingApparatus = BreathingApparatus::create([
             'identifier' => $request->input('identifier'),
         ]);
 
         return to_route('breathing-apparatuses.index');
+    }
+
+    public function edit($id)
+    {
+        return Inertia::render('breathing-apparatuses/Edit', [
+            'breathingApparatus' => BreathingApparatus::findOrFail($id),
+        ]);
     }
 
 }
