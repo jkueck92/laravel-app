@@ -22,7 +22,7 @@ const form = ref(useForm({
                             <div class="flex-1">
                                 <div class="flex items-center gap-3 mb-2">
                                     <div>
-                                        <h1 class="text-2xl font-bold text-gray-900">Neues Atemschutgerät erfassen</h1>
+                                        <h1 class="text-2xl font-bold text-gray-900">Neues Atemschutzgerät erfassen</h1>
                                         <p class="text-gray-500 mt-1">Erfassen Sie ein neues Atemschutgerät im System</p>
                                     </div>
                                 </div>
@@ -32,44 +32,36 @@ const form = ref(useForm({
                     
                     <form @submit.prevent="form.post(`/breathing-apparatuses`)">
 
-                        <div class="grid">
-                            <div class="space-y-3">
     
-                                <section class="p-4">
-                                    <div class="flex mb-6">
-                                        <div>
-                                            <h3 class="text-lg font-semibold text-gray-900">Atemschutzgerätinformationen</h3>
-                                            <p class="text-sm text-gray-500">Geben Sie die grundlegenden Atemschutzgerätinformationen ein</p>
-                                        </div>
-                                    </div>
-            
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                        <div>
-                                            <label for="identifier" class="block text-sm font-medium text-gray-700 mb-2">Beschreibung *</label>
-                                            <input 
-                                                type="text"
-                                                id="identifier"
-                                                v-model="form.identifier"
-                                                placeholder="z.B. PA-01, PA-02, etc."
-                                                class="w-full rounded-lg border border-gray-300 bg-white py-3 px-4 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors"
-                                                required />
-                                        </div>
-                                    </div>
-                                </section>
+                        <section class="p-4 grid gap-y-4">
 
-                                <div class="px-4">
-                                    <button 
-                                        type="submit"
-                                        :disabled="form.processing"
-                                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                        </svg>
-                                        {{ form.processing ? 'Wird gespeichert...' : 'Atemschutzgerät speichern' }}
-                                    </button>
-                                </div>
+                            <div class="">
+                                <label for="identifier" class="block text-sm font-medium text-gray-700 mb-2">Identifier *</label>
+                                <input 
+                                    type="text"
+                                    id="identifier"
+                                    v-model="form.identifier"
+                                    placeholder="z.B. PA-01, PA-02, etc."
+                                    class="w-full rounded-lg border border-gray-300 bg-white py-3 px-4 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors"
+                                    required />
                             </div>
-                        </div>
+
+                            <div class="">
+                                <button 
+                                    type="submit"
+                                    :disabled="form.processing"
+                                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    {{ form.processing ? 'Wird gespeichert...' : 'Atemschutzgerät speichern' }}
+                                </button>
+                            </div>
+
+                        </section>
+
+                        
+
                     </form>
 
                 </div>

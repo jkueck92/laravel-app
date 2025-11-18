@@ -74,8 +74,8 @@ const resetFilters = () => {
             
             <div class="flex justify-center">
                 <div class="w-full max-w-7xl">
-
-                    <div class="bg-white rounded-xl p-4 mb-6">
+                    
+                    <div class="bg-white rounded-xl p-4">
                         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                             <div class="flex-1">
                                 <div class="flex items-center gap-3 mb-2">
@@ -89,7 +89,7 @@ const resetFilters = () => {
                                 <Link href="/changes/create">
                                     <Button class="flex items-center gap-2 bg-green-600 hover:bg-green-700">
                                         <Plus class="w-4 h-4 text-white" />
-                                        <span>Erfassen</span>
+                                        <span>Anlegen</span>
                                     </Button>
                                 </Link>
                             </div>

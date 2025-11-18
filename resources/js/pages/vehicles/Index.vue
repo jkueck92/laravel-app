@@ -1,22 +1,20 @@
 <script setup lang="ts">
 import AppLayout from '@/layouts/AppLayout.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Plus, Search, Filter, ArrowLeftRight } from 'lucide-vue-next';
-import { ref, computed } from 'vue';
+import { Plus, Search, ChevronRight } from 'lucide-vue-next';
 
 interface Props {
-    vehicles: array;
+    vehicles: Array<any>;
 }
 
 const props = defineProps<Props>();
 
-const formatDate = (dateString) => {
+const formatDate = (dateString: string): string => {
     return new Date(dateString).toLocaleDateString('de-DE')
 }
 
-const formatTime = (dateString) => {
+const formatTime = (dateString: string): string => {
     return new Date(dateString).toLocaleTimeString('de-DE', { 
         hour: '2-digit', 
         minute: '2-digit' 
@@ -31,7 +29,7 @@ const formatTime = (dateString) => {
             <div class="flex justify-center">
                 <div class="w-full max-w-7xl">
 
-                    <div class="bg-white rounded-xl p-4 mb-6">
+                    <div class="p-4">
                         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                             <div class="flex-1">
                                 <div class="flex items-center gap-3 mb-2">
@@ -45,30 +43,47 @@ const formatTime = (dateString) => {
                                 <Link href="/vehicles/create">
                                     <Button class="flex items-center gap-2 bg-green-600 hover:bg-green-700">
                                         <Plus class="w-4 h-4 text-white" />
-                                        <span>Erfassen</span>
+                                        <span>Anlegen</span>
                                     </Button>
                                 </Link>
                             </div>
                         </div>
                     </div>
+
+                    <div v-if="vehicles.length > 0" class="bg-white p-4">
+                        <div class="flex justify-between items-center">
+                            <p class="text-sm text-gray-600">
+                                <span class="font-medium">{{ vehicles.length }}</span> 
+                                {{ vehicles.length === 1 ? 'Fahrzeug' : 'Fahrzeuge' }}
+                            </p>
+                        </div>
+                    </div>
                     
                     <ul v-if="vehicles.length > 0" class="space-y-2 p-4">
-
+                        
                         <li v-for="vehicle in vehicles" :key="vehicle.id" class="rounded-lg hover:shadow-md p-4 border border-gray-300">
+                            <Link :href="'/vehicles/' + vehicle.id + '/show'" class="block">
                             <div class="flex justify-between items-center">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
                                     <div>
                                         <h3 class="font-semibold text-gray-900">{{ vehicle.description }}</h3>
                                         <p class="text-sm text-gray-500">{{ vehicle.license_plate }}</p>
                                     </div>
                                 </div>
-                                <div class="text-right">
-                                    <div class="text-sm text-gray-600">Aktualisert am</div>
-                                    <div class="text-xs text-gray-400">{{ formatDate(vehicle.updated_at) }}</div>
+                                <div class="flex">
+                                    <div class="text-right mr-4">
+                                        <div class="text-sm text-gray-600">Aktualisiert am</div>
+                                        <div class="text-xs text-gray-400">{{ formatDate(vehicle.updated_at) }}</div>
+                                    </div>
+                                    <div class="flex text-right items-center">
+                                        <ChevronRight class="text-gray-600 w-6 h-6"/>
+                                    </div>
                                 </div>
                             </div>
+                            </Link>
                         </li>
+                        
 
                     </ul>
                     <div v-else class="m-4 text-center py-12 bg-white rounded-xl border border-gray-200">

@@ -11,7 +11,7 @@ class BreathingApparatusController extends Controller
     
     public function index()
     {
-        $breathingApparatuses = BreathingApparatus::all();
+        $breathingApparatuses = BreathingApparatus::orderBy('identifier')->get();
         return Inertia::render('breathing-apparatuses/Index', [
             'breathingApparatuses' => $breathingApparatuses
         ]);
@@ -36,6 +36,24 @@ class BreathingApparatusController extends Controller
         return Inertia::render('breathing-apparatuses/Edit', [
             'breathingApparatus' => BreathingApparatus::findOrFail($id),
         ]);
+    }
+
+    public function show($id)
+    {
+        $breathingApparatus = BreathingApparatus::findOrFail($id);
+        return Inertia::render('breathing-apparatuses/Show', [
+            'breathingApparatus' => $breathingApparatus
+        ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $breathingApparatus = BreathingApparatus::findOrFail($id);
+        $breathingApparatus->update([
+            'identifier' => $request->input('identifier'),
+        ]);
+
+        return to_route('breathing-apparatuses.index');
     }
 
 }

@@ -15,6 +15,7 @@ export interface NavItem {
     href: NonNullable<InertiaLinkProps['href']>;
     icon?: LucideIcon;
     isActive?: boolean;
+    permission: String
 }
 
 export type AppPageProps<
@@ -37,3 +38,26 @@ export interface User {
 }
 
 export type BreadcrumbItemType = BreadcrumbItem;
+
+export interface User {
+    id: number;
+    name: string;
+    email: string;
+    roles: string[];
+    permissions: string[];
+}
+
+export interface PageProps {
+    auth: {
+        user: User | null;
+    };
+}
+
+// Inertia Page Type Extension
+declare module '@inertiajs/vue3' {
+    interface PageProps {
+        auth: {
+            user: User | null;
+        };
+    }
+}

@@ -8,10 +8,10 @@ use App\Models\Vehicle;
 
 class VehicleController extends Controller
 {
-    
+
     public function index()
     {
-        $vehicles = Vehicle::all();
+        $vehicles = Vehicle::orderBy('license_plate')->get();
         return Inertia::render('vehicles/Index', [
             'vehicles' => $vehicles
         ]);
@@ -24,9 +24,26 @@ class VehicleController extends Controller
 
     public function store(Request $request)
     {
-
-
         $vehicle = Vehicle::create([
+            'description' => $request->input('description'),
+            'license_plate' => $request->input('licensePlate'),
+        ]);
+
+        return to_route('vehicles.index');
+    }
+
+    public function show($id)
+    {
+        $vehicle = Vehicle::findOrFail($id);
+        return Inertia::render('vehicles/Show', [
+            'vehicle' => $vehicle
+        ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $vehicle = Vehicle::findOrFail($id);
+        $vehicle->update([
             'description' => $request->input('description'),
             'license_plate' => $request->input('licensePlate'),
         ]);
